@@ -119,7 +119,7 @@ const PathDetails = ({
     closeMenu();
   };
 
-  const closeSnackbar = (e?: React.SyntheticEvent | Event) => {
+  const closeSnackbar = (e?: React.SyntheticEvent | Event | null) => {
     e && e.stopPropagation();
     setSnackbarOpen(false);
   };

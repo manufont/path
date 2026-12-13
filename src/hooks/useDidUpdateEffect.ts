@@ -2,7 +2,7 @@ import React, { useEffect, useRef } from "react";
 
 //this hooks behave similarly to useEffect, but skip mounting
 function useDidUpdateEffect(effect: React.EffectCallback, inputs?: React.DependencyList) {
-  const fncRef = useRef<React.EffectCallback>();
+  const fncRef = useRef<React.EffectCallback | undefined>(undefined);
   fncRef.current = effect;
   const didMountRef = useRef(false);
 

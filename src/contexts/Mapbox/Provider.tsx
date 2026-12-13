@@ -41,6 +41,13 @@ export const MapboxProvider = ({ children }: React.PropsWithChildren) => {
       ...options,
       container,
     });
+    // The style references icons but has no sprite; resolve each missing one with an empty image
+    // (this silences maplibre's "could not be loaded" warnings and matches the old rendering)
+    mapboxMap.setMissingStyleImageResolver((id) => {
+      if (!mapboxMap.hasImage(id)) {
+        mapboxMap.addImage(id, { width: 1, height: 1, data: new Uint8Array(4) });
+      }
+    });
     const onMapLoad = () => setMap(enhanceMap(mapboxMap));
     mapboxMap.on("load", onMapLoad);
     return () => {

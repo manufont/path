@@ -1,5 +1,5 @@
 import { useCallback, useMemo } from "react";
-import { useHistory, useLocation } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
 import queryString from "query-string";
 import { Encoder } from "helpers/geo";
 
@@ -24,27 +24,19 @@ const useSearchState = <T>(
     () => (searchValue === undefined ? defaultValue : encoder.decode(searchValue as string)),
     [defaultValue, encoder, searchValue]
   );
-  const history = useHistory();
-
-  const getNewLocation = useCallback(
-    (encodedValue?: string) => {
-      const searchObj = queryString.parse(history.location.search);
-      const newSearchObj = { ...searchObj, [searchParam]: encodedValue };
-      const search = queryString.stringify(newSearchObj);
-      return { ...history.location, search };
-    },
-    [searchParam, history]
-  );
+  const navigate = useNavigate();
 
   const setter = useCallback(
     (newValue: T, push = false) => {
       const newEncodedValue = encoder.encode(newValue);
       const encodedDefaultValue = encoder.encode(defaultValue);
       const isDefault = newEncodedValue === encodedDefaultValue;
-      const updateValue = push ? history.push : history.replace;
-      updateValue(getNewLocation(isDefault ? undefined : newEncodedValue));
+      // window.location is updated synchronously by navigate(), so successive calls compose
+      const searchObj = queryString.parse(window.location.search);
+      const newSearchObj = { ...searchObj, [searchParam]: isDefault ? undefined : newEncodedValue };
+      navigate({ search: queryString.stringify(newSearchObj) }, { replace: !push });
     },
-    [defaultValue, encoder, getNewLocation, history]
+    [defaultValue, encoder, navigate, searchParam]
   );
 
   return [value, setter] as const;

@@ -3,8 +3,7 @@ import { Link as RouterLink, LinkProps as RouterLinkProps } from "react-router-d
 import { LinkProps } from "@mui/material/Link";
 import { ThemeProvider as MuiThemeProvider } from "@mui/material";
 import { createTheme } from "@mui/material/styles";
-import green from "@mui/material/colors/green";
-import blueGrey from "@mui/material/colors/blueGrey";
+import { green, blueGrey } from "@mui/material/colors";
 import CssBaseline from "@mui/material/CssBaseline";
 import { GlobalSettingsContext } from "contexts";
 

@@ -133,24 +133,27 @@ const SearchBox = ({
             {({ css }) => (
               <TextField
                 {...params}
-                InputProps={{
-                  ...params.InputProps,
-                  className: cn(
-                    params.InputProps.className,
-                    css`
-                      padding-right: 0 !important;
-                    `
-                  ),
-                  endAdornment: (
-                    <InputAdornment position="end">
-                      {adornments.map((adornment, index) => (
-                        <Fragment key={index}>
-                          {index !== 0 && <InputDivider orientation="vertical" />}
-                          {adornment}
-                        </Fragment>
-                      ))}
-                    </InputAdornment>
-                  ),
+                slotProps={{
+                  ...params.slotProps,
+                  input: {
+                    ...params.slotProps.input,
+                    className: cn(
+                      (params.slotProps.input as { className?: string }).className,
+                      css`
+                        padding-right: 0 !important;
+                      `
+                    ),
+                    endAdornment: (
+                      <InputAdornment position="end">
+                        {adornments.map((adornment, index) => (
+                          <Fragment key={index}>
+                            {index !== 0 && <InputDivider orientation="vertical" />}
+                            {adornment}
+                          </Fragment>
+                        ))}
+                      </InputAdornment>
+                    ),
+                  },
                 }}
                 error={error !== null}
                 label={error === null ? "Enter your starting point" : String(error)}
