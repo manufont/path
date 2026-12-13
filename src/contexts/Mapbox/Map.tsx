@@ -1,11 +1,11 @@
-import { MapboxOptions } from "maplibre-gl";
+import { MapOptions } from "maplibre-gl";
 import { useCallback, useContext } from "react";
 import MapboxContext from "./context";
 import { useDidUpdateEffect } from "hooks";
 
 type MapProps = React.HTMLAttributes<HTMLDivElement> &
   React.PropsWithChildren<{
-    options: Omit<MapboxOptions, "container">;
+    options: Omit<MapOptions, "container">;
   }>;
 
 const Map = ({ children, options, ...containerProps }: MapProps) => {

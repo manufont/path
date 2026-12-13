@@ -38,7 +38,7 @@ import { isDefined, rDeepSearch } from "helpers/methods";
 import { darkenColor } from "helpers/color";
 import { Path } from "hooks/usePath";
 import BoundsMapping from "./BoundsMapping";
-import { Style } from "maplibre-gl";
+import type { StyleSpecification } from "maplibre-gl";
 import ToggleButtonGroup from "@mui/material/ToggleButtonGroup";
 import ToggleButton from "@mui/material/ToggleButton";
 
@@ -93,7 +93,7 @@ const mapboxDarkStyle = rDeepSearch(mapboxLightStyle, (value) => {
   const strValue = String(value);
   if (!colorStartKeys.some((_) => strValue.startsWith(_))) return value;
   return darkenColor(value);
-}) as Style;
+}) as StyleSpecification;
 
 const Map = () => {
   const [oneWayMode, setOneWayMode] = useSearchState("o", false, booleanEncoder);

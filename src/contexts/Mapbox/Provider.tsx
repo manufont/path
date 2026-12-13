@@ -1,9 +1,13 @@
 import React, { useCallback, useState, useEffect } from "react";
-import maplibregl from "maplibre-gl";
+import * as maplibregl from "maplibre-gl";
 import "maplibre-gl/dist/maplibre-gl.css";
+import workerUrl from "maplibre-gl/dist/maplibre-gl-worker.mjs?url";
 import { EnhancedMap, MapState } from "./types";
 import MapboxContext from "./context";
 import enhanceMap from "./enhanceMap";
+
+// Vite pre-bundling breaks maplibre's default worker URL, so set it explicitly
+maplibregl.setWorkerUrl(workerUrl);
 
 export const MapboxProvider = ({ children }: React.PropsWithChildren) => {
   const [mapState, setMapState] = useState<MapState | null>(null);

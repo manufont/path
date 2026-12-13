@@ -20,5 +20,17 @@ export default defineConfig({
       "/photon": { target, changeOrigin: true },
     },
   },
-  build: { outDir: "build" },
+  build: {
+    outDir: "build",
+    rollupOptions: {
+      output: {
+        // Give maplibre's worker a .js extension so any server serves it with a JS MIME type
+        // (browsers refuse module workers served as application/octet-stream)
+        assetFileNames: (asset) =>
+          asset.names?.some((n) => n.endsWith(".mjs"))
+            ? "assets/[name]-[hash].worker.js"
+            : "assets/[name]-[hash][extname]",
+      },
+    },
+  },
 });

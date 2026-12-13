@@ -4,6 +4,12 @@ server {
     root /usr/share/nginx/html;
     index index.html;
 
+    # maplibre's web worker is an .mjs module; browsers require a JS MIME type
+    include /etc/nginx/mime.types;
+    types {
+        application/javascript mjs;
+    }
+
     gzip on;
     gzip_types text/css application/javascript application/json image/svg+xml;
 

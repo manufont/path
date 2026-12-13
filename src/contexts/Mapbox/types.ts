@@ -1,8 +1,9 @@
-import maplibregl, { GeoJSONSource, MapboxGeoJSONFeature, MapboxOptions } from "maplibre-gl";
+import * as maplibregl from "maplibre-gl";
+import type { GeoJSONSource, MapGeoJSONFeature, MapOptions } from "maplibre-gl";
 
 export type MapState = {
   container: HTMLElement;
-  options: Omit<MapboxOptions, "container">;
+  options: Omit<MapOptions, "container">;
 };
 
 export type MapboxContextType = {
@@ -16,7 +17,7 @@ export type DragEventListener<T extends GeoJSON.Feature = GeoJSON.Feature> = (
 ) => void;
 
 export type WithFeatures = {
-  features?: MapboxGeoJSONFeature[];
+  features?: MapGeoJSONFeature[];
 };
 
 export type MapTouchEvent = maplibregl.MapTouchEvent & WithFeatures;

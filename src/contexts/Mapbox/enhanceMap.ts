@@ -1,5 +1,5 @@
-import maplibregl, { GeoJSONSource, Point } from "maplibre-gl";
-import "maplibre-gl/dist/maplibre-gl.css";
+import * as maplibregl from "maplibre-gl";
+import type { GeoJSONSource, Point } from "maplibre-gl";
 import { EnhancedMap, DragEvent, MapTouchEvent, DragEventListener } from "./types";
 
 const enhanceMap = (originalMap: maplibregl.Map) => {
