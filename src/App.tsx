@@ -1,5 +1,4 @@
 import { BrowserRouter } from "react-router-dom";
-import { StylesProvider } from "@mui/styles";
 
 import { Layout, ThemeProvider } from "components";
 import { GlobalSettingsProvider, LibraryProvider } from "contexts";
@@ -9,11 +8,9 @@ const App = () => {
     <BrowserRouter>
       <GlobalSettingsProvider>
         <ThemeProvider>
-          <StylesProvider injectFirst>
-            <LibraryProvider>
-              <Layout />
-            </LibraryProvider>
-          </StylesProvider>
+          <LibraryProvider>
+            <Layout />
+          </LibraryProvider>
         </ThemeProvider>
       </GlobalSettingsProvider>
     </BrowserRouter>

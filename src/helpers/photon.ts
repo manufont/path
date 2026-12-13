@@ -5,7 +5,7 @@ import RoadIcon from "mdi-material-ui/Road";
 import queryString from "query-string";
 import { LonLat } from "./geo";
 
-const PHOTON_URL = process.env.REACT_APP_PHOTON_URL;
+const PHOTON_URL = import.meta.env.VITE_PHOTON_URL;
 
 export type PhotonResponse = {
   features: PhotonFeature[];

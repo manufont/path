@@ -1,6 +1,6 @@
 import { Style } from "maplibre-gl";
 
-const TILE_SERVER_URL = process.env.REACT_APP_TILE_SERVER_URL;
+const TILE_SERVER_URL = import.meta.env.VITE_TILE_SERVER_URL;
 
 const sources = {
   openmaptiles: {

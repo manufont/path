@@ -3,7 +3,7 @@ import polyline from "@mapbox/polyline";
 import { minBy, avg, last } from "./methods";
 import { Path } from "hooks/usePath";
 
-const PATH_PRECISION = Number(process.env.REACT_APP_PATH_PRECISION);
+const PATH_PRECISION = Number(import.meta.env.VITE_PATH_PRECISION);
 const PRECISION_10 = Math.pow(10, PATH_PRECISION);
 
 export type LonLat = [lon: number, lat: number];

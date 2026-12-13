@@ -19,7 +19,7 @@ import { LonLat } from "helpers/geo";
 import { ClassNames, css } from "@emotion/react";
 import { GlobalSettingsDialog } from "components";
 
-const PHOTON_URL = process.env.REACT_APP_PHOTON_URL;
+const PHOTON_URL = import.meta.env.VITE_PHOTON_URL;
 
 const parsePhotonResults = (results: PhotonResponse) => results.features;
 

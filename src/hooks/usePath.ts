@@ -6,7 +6,7 @@ import useResource, { addCacheEntry } from "./useResource";
 import { LonLat, getWaypointsFromPath, lonLatCmp } from "helpers/geo";
 import { first, last } from "helpers/methods";
 
-const VALHALLA_URL = process.env.REACT_APP_VALHALLA_URL;
+const VALHALLA_URL = import.meta.env.VITE_VALHALLA_URL;
 
 export const getPathId = (path: Path) => {
   return md5(path.pathUrl);

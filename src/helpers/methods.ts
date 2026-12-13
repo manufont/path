@@ -1,6 +1,6 @@
 //this method guarantees that func is called at most once per delay
 export const bufferize = <T extends Function>(func: T, delay: number): T => {
-  let timeout: NodeJS.Timeout;
+  let timeout: ReturnType<typeof setTimeout>;
   const callable = (...args: any) => {
     if (timeout) {
       clearTimeout(timeout);
