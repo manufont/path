@@ -21,7 +21,25 @@ const Map = ({ children, options, ...containerProps }: MapProps) => {
   }, []);
 
   useDidUpdateEffect(() => {
-    if (map && options.style) map.setStyle(options.style);
+    if (!map || !options.style) return;
+    map.setStyle(options.style, {
+      transformStyle: (previous, next) => {
+        if (!previous) return next;
+
+        // MapPath adds its GeoJSON overlays at runtime, outside the base theme.
+        const sources = Object.fromEntries(
+          Object.entries(previous.sources).filter(([, source]) => source.type === "geojson")
+        );
+        const layers = previous.layers.filter(
+          (layer) => "source" in layer && layer.source in sources
+        );
+        return {
+          ...next,
+          sources: { ...next.sources, ...sources },
+          layers: [...next.layers, ...layers],
+        };
+      },
+    });
   }, [options.style]);
 
   return (
